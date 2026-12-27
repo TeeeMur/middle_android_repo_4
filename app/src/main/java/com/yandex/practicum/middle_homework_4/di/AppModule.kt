@@ -33,8 +33,7 @@ val appModule = module {
             androidContext(),
             NewsDatabase::class.java,
             "news_database"
-        )
-            .build()
+        ).build()
     }
     factory<DataStore<Preferences>> {
         provideDataStore(androidContext())
