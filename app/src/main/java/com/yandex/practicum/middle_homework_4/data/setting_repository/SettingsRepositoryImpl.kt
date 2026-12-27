@@ -1,5 +1,6 @@
 package com.yandex.practicum.middle_homework_4.data.setting_repository
 
+import android.util.Log
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
@@ -51,11 +52,15 @@ class SettingsRepositoryImpl(
             // Для delayed ключ - FIRST_LAUNCH_DELAY_KEY, значение по умолчанию SettingContainer.FIST_LAUNCH_DELAY
             // После чтения данных обновите _state
             dataStore.data.collect { prefs ->
-                _state.update {
-                    SettingContainer(
-                        periodic = prefs[REFRESH_PERIOD_KEY] ?: SettingContainer.DEFAULT_REFRESH_PERIOD,
-                        delayed = prefs[FIRST_LAUNCH_DELAY_KEY] ?: SettingContainer.FIST_LAUNCH_DELAY
-                    )
+                try {
+                    _state.update {
+                        SettingContainer(
+                            periodic = prefs[REFRESH_PERIOD_KEY] ?: SettingContainer.DEFAULT_REFRESH_PERIOD,
+                            delayed = prefs[FIRST_LAUNCH_DELAY_KEY] ?: SettingContainer.FIST_LAUNCH_DELAY
+                        )
+                    }
+                } catch (e: Exception) {
+                    Log.d("SettingsRepoImpl", "${e.message}")
                 }
             }
         }

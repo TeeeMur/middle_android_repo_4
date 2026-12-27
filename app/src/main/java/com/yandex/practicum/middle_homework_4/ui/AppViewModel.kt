@@ -6,6 +6,7 @@ import androidx.paging.ExperimentalPagingApi
 import androidx.paging.Pager
 import androidx.paging.PagingConfig
 import androidx.paging.PagingData
+import androidx.paging.cachedIn
 import androidx.paging.compose.LazyPagingItems
 import com.yandex.practicum.middle_homework_4.data.NewsRemoteMediator
 import com.yandex.practicum.middle_homework_4.data.database.NewsDatabase
@@ -29,7 +30,7 @@ class AppViewModel(
     fun getNews(): Flow<PagingData<News>> = Pager(
         config = PagingConfig(PAGE_SIZE),
         remoteMediator = NewsRemoteMediator(newsService, newsDatabase)
-    ) { newsDatabase.getNewsDao().getNews() }.flow
+    ) { newsDatabase.getNewsDao().getNews() }.flow.cachedIn(viewModelScope)
     // Допишите реализацию метода, используя класс Pager()
     // Для реализации фабрики используйте newsDatabase
     // Реализуйте NewsRemoteMediator() используя newsService и newsDatabase
